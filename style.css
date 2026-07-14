@@ -1,0 +1,142 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple:      #7c3aed;
+  --purple-light:#ede9fe;
+  --purple-mid:  #c4b5fd;
+  --pink:        #f9a8d4;
+  --bg:          #0d0818;
+  --text:        #f0ebff;
+  --muted:       #a78bfa;
+}
+
+body {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* STARS */
+#stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star {
+  position: absolute; background: white; border-radius: 50%;
+  animation: twinkle var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--dl);
+}
+@keyframes twinkle {
+  from { opacity: 0.08; transform: scale(0.7); }
+  to   { opacity: 0.85; transform: scale(1.3); }
+}
+
+/* APP */
+#app {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 1.4rem;
+}
+
+/* BUNNY CONTAINER */
+#bunny-container {
+  position: relative;
+  width: 170px; height: 160px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+#bunny {
+  width: 160px; height: 150px;
+  filter: drop-shadow(0 0 28px rgba(167,139,250,0.45));
+  animation: float 3.2s ease-in-out infinite;
+}
+
+/* Colors */
+.ear        { fill: #d8b4fe; }
+.ear-inner  { fill: #f5c1f7; }
+.head       { fill: #ede9fe; }
+.cheek      { fill: #f9a8d4; opacity: 0.6; }
+.eye        { fill: #3b0764; }
+.eye-shine  { fill: white; }
+.nose       { fill: #ec4899; }
+.mouth      { fill: none; stroke: #7c3aed; stroke-width: 2; stroke-linecap: round; }
+.mouth-open { fill: #7c3aed; opacity: 0.75; }
+
+/* ANIMATIONS */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-8px); }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  30%     { transform: translateY(-11px) rotate(-2deg); }
+  70%     { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes ear-l {
+  0%,100% { transform-origin: 52px 62px; transform: rotate(0deg); }
+  50%     { transform-origin: 52px 62px; transform: rotate(-10deg); }
+}
+@keyframes ear-r {
+  0%,100% { transform-origin: 108px 62px; transform: rotate(0deg); }
+  50%     { transform-origin: 108px 62px; transform: rotate(10deg); }
+}
+@keyframes eye-blink {
+  0%,92%,100% { transform: scaleY(1); }
+  96%         { transform: scaleY(0.08); }
+}
+@keyframes mouth-talk {
+  0%,100% { ry: 2; }
+  50%     { ry: 5.5; }
+}
+
+/* State classes */
+#bunny.talking          { animation: bounce 0.42s ease-in-out infinite; }
+#bunny.listening .ear-l { animation: ear-l 0.55s ease-in-out infinite; }
+#bunny.listening .ear-r { animation: ear-r 0.55s ease-in-out infinite; }
+.eye { animation: eye-blink 5s ease-in-out infinite; transform-origin: center; }
+#bunny.talking #mouth-talk   { animation: mouth-talk 0.25s ease-in-out infinite; }
+
+/* RIPPLE */
+#ripple {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; opacity: 0; transition: opacity 0.35s;
+}
+#ripple.active { opacity: 1; }
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1.5px solid var(--purple-mid);
+  width: 165px; height: 165px;
+  animation: ripple 2s ease-out infinite;
+}
+.ring1 { animation-delay: 0s; }
+.ring2 { animation-delay: 0.65s; }
+.ring3 { animation-delay: 1.3s; }
+@keyframes ripple {
+  0%   { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+/* SPEECH BUBBLE */
+#bubble {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(196,181,253,0.25);
+  border-radius: 18px;
+  padding: 0.85rem 1.2rem;
+  max-width: 320px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  animation: pop-in 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes pop-in {
+  from { transform: scale(0.88); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.hidden { display: none !important; }

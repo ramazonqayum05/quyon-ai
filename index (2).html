@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quyon AI</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stars"></div>
+
+  <main id="app">
+    <div id="bunny-container">
+      <svg id="bunny" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left ear -->
+        <ellipse class="ear ear-l" cx="52" cy="28" rx="16" ry="34"/>
+        <ellipse class="ear-inner" cx="52" cy="31" rx="8" ry="24"/>
+        <!-- Right ear -->
+        <ellipse class="ear ear-r" cx="108" cy="28" rx="16" ry="34"/>
+        <ellipse class="ear-inner" cx="108" cy="31" rx="8" ry="24"/>
+        <!-- Head -->
+        <circle class="head" cx="80" cy="88" r="40"/>
+        <!-- Cheeks -->
+        <ellipse class="cheek" cx="58" cy="97" rx="10" ry="7"/>
+        <ellipse class="cheek" cx="102" cy="97" rx="10" ry="7"/>
+        <!-- Eyes -->
+        <circle class="eye" cx="67" cy="84" r="6.5"/>
+        <circle class="eye-shine" cx="65" cy="82" r="2.2"/>
+        <circle class="eye" cx="93" cy="84" r="6.5"/>
+        <circle class="eye-shine" cx="91" cy="82" r="2.2"/>
+        <!-- Nose -->
+        <ellipse class="nose" cx="80" cy="96" rx="3.5" ry="2.8"/>
+        <!-- Mouth idle -->
+        <path id="mouth-idle" class="mouth" d="M74 101 Q80 107 86 101"/>
+        <!-- Mouth talking (animated) -->
+        <ellipse id="mouth-talk" class="mouth-open hidden" cx="80" cy="104" rx="6" ry="4"/>
+      </svg>
+
+      <!-- Ripple rings -->
+      <div id="ripple">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+      </div>
+    </div>
+
+    <!-- Floating speech bubble -->
+    <div id="bubble" class="hidden">
+      <span id="bubble-text"></span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
