@@ -123,8 +123,10 @@ function hideBubble() {
 // ============================================================
 
 
+const API_BASE_URL = "https://quyon-ai.onrender.com";
+
 async function askClaude(userMessage) {
-  const res = await fetch("http://localhost:3000/api/chat", {
+  const res = await fetch(`${API_BASE_URL}/api/chat`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -147,14 +149,16 @@ async function speak(text) {
   setBunnyState("talking");
 
   try {
-    const res = await fetch("http://localhost:3000/api/tts", {
+    const res = await fetch(`${API_BASE_URL}/api/tts`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ text })
-      }); try {
-    recognition.stop();
+    });
+
+    try {
+      recognition.stop();
     } catch (e) {}
 
     if (!res.ok) {
